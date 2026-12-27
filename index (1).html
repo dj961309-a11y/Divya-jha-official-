@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#7c3aed">
+  <meta name="description" content="Divya Jha's personal website — teacher, student, and lifelong learner.">
+  <title>Divya Jha | My Personal Website</title>
+  <style>
+    :root {
+      --purple: #7138b8;
+      --deep: #4c1d95;
+      --pink: #e83e8c;
+      --light: #fbf5ff;
+      --ink: #2d2140;
+      --muted: #6f657b;
+      --card: rgba(255,255,255,.88);
+      --shadow: 0 18px 45px rgba(82, 35, 130, .13);
+    }
+    * { box-sizing: border-box; scroll-behavior: smooth; }
+    body {
+      margin: 0; font-family: "Segoe UI", Arial, sans-serif; color: var(--ink);
+      background: linear-gradient(180deg, #fff8fd, #f4e8ff 55%, #fff8fd);
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    .hero {
+      color: white; text-align: center; padding: 58px 20px 48px;
+      background: linear-gradient(120deg, #7138b8, #a23db0 55%, #e83e8c);
+      position: relative; overflow: hidden;
+    }
+    .hero:before, .hero:after {
+      content: ""; position: absolute; border-radius: 50%;
+      background: rgba(255,255,255,.10); width: 210px; height: 210px;
+    }
+    .hero:before { top: -100px; left: -50px; }
+    .hero:after { bottom: -130px; right: -35px; width: 280px; height: 280px; }
+    .hero h1 { margin: 0; font-size: clamp(2.2rem, 7vw, 3.5rem); letter-spacing: .5px; }
+    .hero p { margin: 8px 0 0; font-size: clamp(1.1rem, 3vw, 1.45rem); opacity: .95; }
+    nav {
+      position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.94);
+      backdrop-filter: blur(12px); box-shadow: 0 5px 18px rgba(50,20,70,.06);
+    }
+    .nav-inner { max-width: 1050px; margin: auto; display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; padding: 10px 14px; }
+    nav a { padding: 9px 16px; color: var(--deep); font-weight: 650; border-radius: 30px; }
+    nav a:hover { background: #f1e5ff; }
+    main { max-width: 1050px; margin: auto; padding: 28px 18px 55px; }
+    section { padding: 35px 0; }
+    .welcome {
+      text-align: center; padding: 42px 24px; border-radius: 28px;
+      background: linear-gradient(145deg, #f6e8ff, #fff0f7); box-shadow: var(--shadow);
+    }
+    .avatar {
+      width: 150px; height: 150px; margin: 0 auto 22px; border-radius: 50%;
+      display: grid; place-items: center; color: white; font-size: 3.2rem; font-weight: 800;
+      background: linear-gradient(135deg, var(--purple), var(--pink));
+      border: 7px solid white; box-shadow: 0 10px 25px rgba(95,40,150,.2);
+    }
+    h2 { color: var(--deep); font-size: clamp(1.6rem, 4vw, 2.2rem); margin: 0 0 18px; text-align: center; }
+    .welcome h2 { margin-bottom: 10px; }
+    .welcome p { max-width: 680px; margin: 0 auto 22px; font-size: 1.1rem; color: var(--muted); }
+    .btn {
+      display: inline-block; padding: 12px 25px; border-radius: 35px; font-weight: 700;
+      color: white; background: linear-gradient(110deg, var(--purple), var(--pink));
+      box-shadow: 0 8px 20px rgba(112,56,184,.2); transition: transform .2s;
+    }
+    .btn:hover { transform: translateY(-3px); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--card); border: 1px solid #eadcf7; border-radius: 20px;
+      padding: 24px; box-shadow: var(--shadow);
+    }
+    .card .emoji { font-size: 2rem; }
+    .card h3 { margin: 8px 0; color: var(--deep); }
+    .card p { margin: 0; color: var(--muted); }
+    .timeline { max-width: 720px; margin: auto; }
+    .timeline .card { margin-bottom: 15px; border-left: 5px solid var(--pink); }
+    .gallery-card {
+      min-height: 155px; display: grid; place-items: center; text-align: center;
+      background: linear-gradient(135deg, #f0ddff, #ffe1ef); border-radius: 20px;
+      border: 1px solid #eadcf7; color: var(--deep); font-weight: 700; padding: 20px;
+    }
+    .gallery-card span { display: block; font-size: 2.3rem; margin-bottom: 8px; }
+    .contact { text-align: center; background: linear-gradient(140deg, #f4e5ff, #fff0f7); border-radius: 25px; padding: 35px 20px; }
+    .contact p { color: var(--muted); }
+    footer { text-align: center; padding: 25px 15px; color: #756482; background: #fff; }
+    .small { font-size: .9rem; }
+    @media (max-width: 520px) {
+      .nav-inner { gap: 2px; }
+      nav a { padding: 7px 10px; font-size: .94rem; }
+      main { padding-left: 13px; padding-right: 13px; }
+      .welcome { padding: 30px 17px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero" id="home">
+    <h1>Divya Jha</h1>
+    <p>My Personal Website ✨</p>
+  </header>
+
+  <nav aria-label="Main navigation">
+    <div class="nav-inner">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#education">Education</a>
+      <a href="#interests">My Interests</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <main>
+    <section class="welcome" id="about">
+      <div class="avatar" aria-label="Divya Jha initials">DJ</div>
+      <h2>Welcome to My World 🌸</h2>
+      <p>Hello! I am Divya Jha. I am a teacher, student and dreamer—learning, growing and inspiring every day. This is my little corner of the internet where I share my journey, goals and interests.</p>
+      <a class="btn" href="#education">Explore My Website</a>
+    </section>
+
+    <section id="education">
+      <h2>🎓 My Education</h2>
+      <div class="grid">
+        <article class="card">
+          <div class="emoji">📘</div>
+          <h3>School Education</h3>
+          <p>I completed my school education and continue to build my knowledge through learning and practice.</p>
+        </article>
+        <article class="card">
+          <div class="emoji">🔬</div>
+          <h3>Graduation</h3>
+          <p>Studying Zoology and exploring the fascinating world of biology and science.</p>
+        </article>
+        <article class="card">
+          <div class="emoji">⚖️</div>
+          <h3>Law Studies</h3>
+          <p>Interested in learning about law, society, rights and responsibilities.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="interests">
+      <h2>🌷 About My Interests</h2>
+      <div class="grid">
+        <article class="card"><div class="emoji">👩‍🏫</div><h3>Teaching</h3><p>Helping children learn with care, patience and simple explanations.</p></article>
+        <article class="card"><div class="emoji">📚</div><h3>Learning</h3><p>Improving my knowledge, skills and confidence step by step.</p></article>
+        <article class="card"><div class="emoji">🌱</div><h3>Inspiring</h3><p>Believing in growth, kindness and making a positive difference.</p></article>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <h2>📸 My Gallery</h2>
+      <p style="text-align:center;color:var(--muted)">You can replace these cards with your own photos whenever you like.</p>
+      <div class="grid">
+        <div class="gallery-card"><div><span>🌸</span>My Favourite Moments</div></div>
+        <div class="gallery-card"><div><span>🏫</span>My Teaching Journey</div></div>
+        <div class="gallery-card"><div><span>✨</span>My Dreams & Goals</div></div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="contact">
+        <h2>💌 Contact Me</h2>
+        <p>Thank you for visiting my website! Feel free to connect and say hello.</p>
+        <a class="btn" href="mailto:your-email@example.com">Send Me an Email</a>
+        <p class="small">Note: Replace <strong>your-email@example.com</strong> in this file with your email address before publishing.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Made with 💜 by Divya Jha</p>
+    <p class="small">© <span id="year"></span> Divya Jha. All rights reserved.</p>
+  </footer>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
